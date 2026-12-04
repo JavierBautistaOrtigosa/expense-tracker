@@ -58,7 +58,7 @@ function ExpenseTracker() {
   //   ---
   // #region - handlers
 
-  // --- handleSubmit (form)
+  // --- handleSubmit (form) - PREVIO
 
   //   function handleSubmit(e) {
   //     e.preventDefault();
@@ -76,12 +76,12 @@ function ExpenseTracker() {
   //     });
   //   }
 
+  // --- handleSubmit (form) - EVOLUCION
+
   function handleSubmit(e) {
     e.preventDefault();
 
     if (editingExpense) {
-      console.log('expense:', expense);
-      console.log('editingExpense:', editingExpense);
       setExpenses((prev) =>
         prev.map((currentExpense) =>
           currentExpense.id === editingExpense.id ? expense : currentExpense
