@@ -3,6 +3,7 @@ import { ExpenseForm } from './Components/ExpenseForm.jsx';
 import { ExpenseList } from './Components/ExpenseList.jsx';
 import { ExpenseSummary } from './Components/ExpenseSummary.jsx';
 import { MOCK_EXPENSES } from './data/mockExpenses.js';
+import { DEFAULT_CATEGORIES } from './data/defaultCategories.js';
 import { ecc } from './StyleClasses.js';
 
 function ExpenseTracker() {
@@ -15,6 +16,9 @@ function ExpenseTracker() {
     amount: '',
     category: ''
   });
+
+  // --- categories
+  const [categories] = useState(DEFAULT_CATEGORIES);
 
   // --- expenses
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
@@ -125,11 +129,13 @@ function ExpenseTracker() {
     <div className={ecc.et}>
       <h2>Expense Tracker</h2>
       <ExpenseForm
+        //   categories={categories}
         expense={expense}
         setExpense={setExpense}
         handleSubmit={handleSubmit}
       />
       <ExpenseList
+        categories={categories}
         expenses={filteredExpenses}
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
