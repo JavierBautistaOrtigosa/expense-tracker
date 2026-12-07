@@ -1,10 +1,17 @@
 import { ecc } from '../StyleClasses.js';
 
-function ExpenseForm({ categories, expense, setExpense, handleSubmit }) {
+function ExpenseForm({
+  categories,
+  expense,
+  setExpense,
+  handleSubmit,
+  isEditingExpense
+}) {
   return (
     <form className={ecc.c} onSubmit={handleSubmit}>
-      {/*On edit mode change to Edit expense ↓ */}
-      <h3 className={ecc.t}>Add expense</h3>
+      <h3 className={ecc.t}>
+        {isEditingExpense ? 'Edit expense' : 'Add expense'}
+      </h3>
       <label htmlFor='expense-description'>Description</label>
       <input
         id='expense-description'

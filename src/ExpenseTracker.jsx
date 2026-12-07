@@ -9,7 +9,6 @@ import { ecc } from './StyleClasses.js';
 function ExpenseTracker() {
   // ---
   // #region - state
-
   // ---expense
   const [expense, setExpense] = useState({
     description: '',
@@ -42,12 +41,13 @@ function ExpenseTracker() {
     selectedCategory === 'All'
       ? expenses
       : expenses.filter((expense) => expense.category === selectedCategory);
-  // -----------------
   // --- totalAmount
   const totalAmount = filteredExpenses.reduce(
     (sum, expense) => sum + Number(expense.amount),
     0
   );
+  // --- isEditingExpense
+  const isEditingExpense = editingExpense !== null;
 
   //   #endregion
 
@@ -129,6 +129,7 @@ function ExpenseTracker() {
     <div className={ecc.et}>
       <h2>Expense Tracker</h2>
       <ExpenseForm
+        isEditingExpense={isEditingExpense}
         categories={categories}
         expense={expense}
         setExpense={setExpense}
