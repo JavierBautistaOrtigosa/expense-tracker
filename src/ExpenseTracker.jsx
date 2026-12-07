@@ -53,9 +53,9 @@ function ExpenseTracker() {
 
   //   ---
   // #region - useEffect
-  useEffect(() => {
-    console.log(expenses);
-  }, [expenses]);
+  //   useEffect(() => {
+  //     console.log(expenses);
+  //   }, [expenses]);
 
   // #endregion
 

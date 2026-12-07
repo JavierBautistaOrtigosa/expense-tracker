@@ -3,7 +3,7 @@ const MOCK_EXPENSES = [
     id: 1,
     description: 'Coffee',
     amount: '5',
-    category: 'Food'
+    category: 'Groceries'
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ const MOCK_EXPENSES = [
     id: 3,
     description: 'Lunch',
     amount: '15',
-    category: 'Food'
+    category: 'Groceries'
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ const MOCK_EXPENSES = [
     id: 6,
     description: 'Groceries',
     amount: '82',
-    category: 'Food'
+    category: 'Groceries'
   },
   {
     id: 7,
@@ -81,7 +81,7 @@ const MOCK_EXPENSES = [
     id: 14,
     description: 'Dinner',
     amount: '28',
-    category: 'Food'
+    category: 'Groceries'
   },
   {
     id: 15,
@@ -111,7 +111,7 @@ const MOCK_EXPENSES = [
     id: 19,
     description: 'Coffee Beans',
     amount: '14',
-    category: 'Food'
+    category: 'Groceries'
   },
   {
     id: 20,
