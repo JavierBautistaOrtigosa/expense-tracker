@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ExpenseForm } from './Components/ExpenseForm.jsx';
 import { ExpenseList } from './Components/ExpenseList.jsx';
 import { ExpenseSummary } from './Components/ExpenseSummary.jsx';
@@ -51,34 +51,7 @@ function ExpenseTracker() {
 
   //   #endregion
 
-  //   ---
-  // #region - useEffect
-  //   useEffect(() => {
-  //     console.log(expenses);
-  //   }, [expenses]);
-
-  // #endregion
-
-  //   ---
   // #region - handlers
-
-  // --- handleSubmit (form) - PREVIO
-
-  //   function handleSubmit(e) {
-  //     e.preventDefault();
-  //     setExpenses((prev) => [
-  //       ...prev,
-  //       {
-  //         ...expense,
-  //         id: Date.now()
-  //       }
-  //     ]);
-  //     setExpense({
-  //       description: '',
-  //       amount: '',
-  //       category: ''
-  //     });
-  //   }
 
   // --- handleSubmit (form) - EVOLUCION
 
