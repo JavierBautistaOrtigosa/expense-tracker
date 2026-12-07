@@ -44,7 +44,7 @@ function ExpenseTracker() {
       : expenses.filter((expense) => expense.category === selectedCategory);
   // -----------------
   // --- totalAmount
-  const totalAmount = expenses.reduce(
+  const totalAmount = filteredExpenses.reduce(
     (sum, expense) => sum + Number(expense.amount),
     0
   );
