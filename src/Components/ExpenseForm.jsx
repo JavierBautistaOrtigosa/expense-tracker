@@ -1,6 +1,6 @@
 import { ecc } from '../StyleClasses.js';
 
-function ExpenseForm({ expense, setExpense, handleSubmit }) {
+function ExpenseForm({ categories, expense, setExpense, handleSubmit }) {
   return (
     <form className={ecc.c} onSubmit={handleSubmit}>
       <h3 className={ecc.t}>Form</h3>
@@ -27,9 +27,11 @@ function ExpenseForm({ expense, setExpense, handleSubmit }) {
         }}
       >
         <option value=''>Select category</option>
-        <option value='Food'>Food</option>
-        <option value='Transport'>Transport</option>
-        <option value='Entertainment'>Entertainment</option>
+        {categories.map((category) => (
+          <option key={category.id} value={category.name}>
+            {category.name}
+          </option>
+        ))}
       </select>
       <button className={ecc.b} type='submit'>
         Save

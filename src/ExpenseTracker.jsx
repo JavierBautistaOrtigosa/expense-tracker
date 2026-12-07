@@ -129,7 +129,7 @@ function ExpenseTracker() {
     <div className={ecc.et}>
       <h2>Expense Tracker</h2>
       <ExpenseForm
-        //   categories={categories}
+        categories={categories}
         expense={expense}
         setExpense={setExpense}
         handleSubmit={handleSubmit}
