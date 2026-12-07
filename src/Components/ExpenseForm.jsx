@@ -1,35 +1,52 @@
 import { ecc } from '../StyleClasses.js';
 
-function ExpenseForm({ expense, setExpense, handleSubmit }) {
+function ExpenseForm({
+  categories,
+  expense,
+  setExpense,
+  handleSubmit,
+  isEditingExpense
+}) {
   return (
     <form className={ecc.c} onSubmit={handleSubmit}>
-      <h3 className={ecc.t}>Form</h3>
+      <h3 className={ecc.t}>
+        {isEditingExpense ? 'Edit expense' : 'Add expense'}
+      </h3>
+      <label htmlFor='expense-description'>Description</label>
       <input
+        id='expense-description'
         type='text'
-        placeholder='Type amount description... '
         value={expense.description}
         onChange={(e) =>
           setExpense((prev) => ({ ...prev, description: e.target.value }))
         }
       />
+      <label htmlFor='expense-amount'>Amount</label>
       <input
+        id='expense-amount'
         type='number'
-        placeholder='Type amount item...'
+        step='0.01'
+        min='0.01'
+        placeholder='0.00'
         value={expense.amount}
         onChange={(e) =>
           setExpense((prev) => ({ ...prev, amount: e.target.value }))
         }
       />
+      <label htmlFor='expense-category'>Category</label>
       <select
+        id='expense-category'
         value={expense.category}
         onChange={(e) => {
           setExpense((prev) => ({ ...prev, category: e.target.value }));
         }}
       >
         <option value=''>Select category</option>
-        <option value='Food'>Food</option>
-        <option value='Transport'>Transport</option>
-        <option value='Entertainment'>Entertainment</option>
+        {categories.map((category) => (
+          <option key={category.id} value={category.name}>
+            {category.name}
+          </option>
+        ))}
       </select>
       <button className={ecc.b} type='submit'>
         Save

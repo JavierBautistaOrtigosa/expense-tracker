@@ -3,6 +3,7 @@ import { ExpenseItem } from './ExpenseItem.jsx';
 import { ExpenseToolbar } from './ExpenseToolbar.jsx';
 
 function ExpenseList({
+  categories,
   expenses,
   selectedCategory,
   setSelectedCategory,
@@ -14,6 +15,7 @@ function ExpenseList({
   return (
     <section className={ecc.c}>
       <ExpenseToolbar
+        categories={categories}
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         isEditing={isEditing}

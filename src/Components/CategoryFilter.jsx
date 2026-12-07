@@ -1,16 +1,20 @@
 import { ecc } from '../StyleClasses.js';
 
-function CategoryFilter({ selectedCategory, setSelectedCategory }) {
+function CategoryFilter({ categories, selectedCategory, setSelectedCategory }) {
   return (
     <section className={ecc.c}>
+      <label htmlFor='category-filter'>Filter by category</label>
       <select
+        id='category-filter'
         value={selectedCategory}
         onChange={(e) => setSelectedCategory(e.target.value)}
       >
         <option value='All'>All</option>
-        <option value='Food'>Food</option>
-        <option value='Transport'>Transport</option>
-        <option value='Entertainment'>Entertainment</option>
+        {categories.map((category) => (
+          <option key={category.id} value={category.name}>
+            {category.name}
+          </option>
+        ))}
       </select>
     </section>
   );

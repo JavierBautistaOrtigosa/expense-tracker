@@ -2,5 +2,6 @@
   "singleQuote": true,
   "jsxSingleQuote": true,
   "semi": true,
-  "trailingComma": "none"
+  "trailingComma": "none",
+  "tabWidth": 2
 }
