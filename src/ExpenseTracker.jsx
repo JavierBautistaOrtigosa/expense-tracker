@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CategoryManager } from './Components/CategoryManager.jsx';
 import { ExpenseForm } from './Components/ExpenseForm.jsx';
 import { ExpenseList } from './Components/ExpenseList.jsx';
 import { ExpenseSummary } from './Components/ExpenseSummary.jsx';
@@ -17,7 +18,11 @@ function ExpenseTracker() {
   });
 
   // --- categories
-  const [categories] = useState(DEFAULT_CATEGORIES);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+
+  const handleAddCategory = (name) => {
+    setCategories((prev) => [...prev, { id: crypto.randomUUID(), name: name }]);
+  };
 
   // --- expenses
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
@@ -101,6 +106,10 @@ function ExpenseTracker() {
   return (
     <div className={ecc.et}>
       <h2>Expense Tracker</h2>
+      <CategoryManager
+        handleAddCategory={handleAddCategory}
+        categories={categories}
+      />
       <ExpenseForm
         isEditingExpense={isEditingExpense}
         categories={categories}
