@@ -36,14 +36,14 @@ function ExpenseForm({
       <label htmlFor='expense-category'>Category</label>
       <select
         id='expense-category'
-        value={expense.category}
+        value={expense.categoryId}
         onChange={(e) => {
-          setExpense((prev) => ({ ...prev, category: e.target.value }));
+          setExpense((prev) => ({ ...prev, categoryId: e.target.value }));
         }}
       >
         <option value=''>Select category</option>
         {categories.map((category) => (
-          <option key={category.id} value={category.name}>
+          <option key={category.id} value={category.id}>
             {category.name}
           </option>
         ))}

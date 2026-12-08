@@ -13,7 +13,7 @@ function ExpenseTracker() {
   const [expense, setExpense] = useState({
     description: '',
     amount: '',
-    category: ''
+    categoryId: ''
   });
 
   // --- categories
@@ -40,7 +40,7 @@ function ExpenseTracker() {
   const filteredExpenses =
     selectedCategory === 'All'
       ? expenses
-      : expenses.filter((expense) => expense.category === selectedCategory);
+      : expenses.filter((expense) => expense.categoryId === selectedCategory);
   // --- totalAmount
   const totalAmount = filteredExpenses.reduce(
     (sum, expense) => sum + Number(expense.amount),
@@ -79,7 +79,7 @@ function ExpenseTracker() {
     setExpense({
       description: '',
       amount: '',
-      category: ''
+      categoryId: ''
     });
   }
 

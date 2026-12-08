@@ -33,15 +33,22 @@ function ExpenseList({
             </tr>
           </thead>
           <tbody>
-            {expenses.map((expense) => (
-              <ExpenseItem
-                key={expense.id}
-                expense={expense}
-                isEditing={isEditing}
-                handleDeleteExpense={handleDeleteExpense}
-                handleModifyExpense={handleModifyExpense}
-              />
-            ))}
+            {expenses.map((expense) => {
+              const category = categories.find(
+                (category) => category.id === expense.categoryId
+              );
+              const categoryName = category?.name;
+              return (
+                <ExpenseItem
+                  key={expense.id}
+                  categoryName={categoryName}
+                  expense={expense}
+                  isEditing={isEditing}
+                  handleDeleteExpense={handleDeleteExpense}
+                  handleModifyExpense={handleModifyExpense}
+                />
+              );
+            })}
           </tbody>
         </table>
       </div>
