@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { ecc } from '../StyleClasses.js';
 
-function CategoryManager({ handleAddCategory, categories }) {
+function CategoryManager({
+  handleAddCategory,
+  handleDeleteCategory,
+  categories
+}) {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const handleSubmit = (e) => {
@@ -63,7 +67,16 @@ function CategoryManager({ handleAddCategory, categories }) {
       </form>
       <ul>
         {categories.map((category) => (
-          <li key={category.id}>{category.name}</li>
+          <li key={category.id}>
+            {category.name}{' '}
+            <button
+              type='button'
+              onClick={() => handleDeleteCategory(category.id)}
+              aria-label={`Delete ${category.name}`}
+            >
+              Delete
+            </button>
+          </li>
         ))}
       </ul>
     </section>

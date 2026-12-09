@@ -24,6 +24,12 @@ function ExpenseTracker() {
     setCategories((prev) => [...prev, { id: crypto.randomUUID(), name: name }]);
   };
 
+  const handleDeleteCategory = (idToDelete) => {
+    setCategories((prev) =>
+      prev.filter((category) => category.id !== idToDelete)
+    );
+  };
+
   // --- expenses
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
 
@@ -108,6 +114,7 @@ function ExpenseTracker() {
       <h2>Expense Tracker</h2>
       <CategoryManager
         handleAddCategory={handleAddCategory}
+        handleDeleteCategory={handleDeleteCategory}
         categories={categories}
       />
       <ExpenseForm
