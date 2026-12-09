@@ -18,7 +18,7 @@ function CategoryManager({ handleAddCategory, categories }) {
     // 3. No more than 30 char
 
     if (name.length > 30) {
-      setError('Name exceeds 30 characters');
+      setError('Name exceeds 30 characters.');
       return;
     }
 
@@ -28,7 +28,7 @@ function CategoryManager({ handleAddCategory, categories }) {
     );
 
     if (exists) {
-      setError('Category name already exists');
+      setError('Category name already exists.');
       return;
     }
 
@@ -37,11 +37,11 @@ function CategoryManager({ handleAddCategory, categories }) {
     setError('');
   };
   return (
-    <section aria-labelledby='categories-heading'>
-      <form className={ecc.c} onSubmit={handleSubmit}>
-        <h3 className={ecc.t} id='categories-heading'>
-          Categories
-        </h3>
+    <section className={ecc.c} aria-labelledby='categories-heading'>
+      <h3 className={ecc.t} id='categories-heading'>
+        Categories
+      </h3>
+      <form onSubmit={handleSubmit}>
         <label htmlFor='new-category-name'>Category name</label>
         <input
           id='new-category-name'
@@ -61,6 +61,11 @@ function CategoryManager({ handleAddCategory, categories }) {
           Add category
         </button>
       </form>
+      <ul>
+        {categories.map((category) => (
+          <li key={category.id}>{category.name}</li>
+        ))}
+      </ul>
     </section>
   );
 }

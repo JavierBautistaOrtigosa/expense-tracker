@@ -210,8 +210,8 @@ ol {
   color: var(--color-muted);
 }
 
-.expense-card > input,
-.expense-card > select {
+.expense-card input,
+.expense-card select {
   display: block;
   width: 100%;
   margin-bottom: 0.75rem;
