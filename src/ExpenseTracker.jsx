@@ -30,6 +30,14 @@ function ExpenseTracker() {
     );
   };
 
+  const handleRenameCategory = (idToRename, newName) => {
+    setCategories((prev) =>
+      prev.map((category) =>
+        category.id === idToRename ? { ...category, name: newName } : category
+      )
+    );
+  };
+
   // --- expenses
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
 
@@ -115,6 +123,7 @@ function ExpenseTracker() {
       <CategoryManager
         handleAddCategory={handleAddCategory}
         handleDeleteCategory={handleDeleteCategory}
+        handleRenameCategory={handleRenameCategory}
         categories={categories}
       />
       <ExpenseForm
