@@ -62,13 +62,16 @@ textarea {
 }
 
 button {
-  /* height: 2.75rem; */
-  height: 2.68rem;
-  padding: 0.55rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.45rem 0.75rem;
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-control);
   background: var(--color-primary);
   color: #fff;
+  line-height: 1.2;
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -210,8 +213,8 @@ ol {
   color: var(--color-muted);
 }
 
-.expense-card > input,
-.expense-card > select {
+.expense-card input,
+.expense-card select {
   display: block;
   width: 100%;
   margin-bottom: 0.75rem;
@@ -223,6 +226,21 @@ ol {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.expense-card__list > li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.expense-card__list > li > form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 table.expense-card__list {
@@ -292,9 +310,6 @@ table.expense-card__list .expense-card__item > td {
 
 .expense-item__actions > button {
   flex: 0 0 auto;
-  height: auto;
-  min-height: 2.68rem;
-  padding: 0.25rem 0.4rem;
   white-space: nowrap;
 }
 

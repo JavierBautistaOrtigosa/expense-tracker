@@ -4,13 +4,14 @@ function ExpenseItem({
   expense,
   isEditing,
   handleDeleteExpense,
-  handleModifyExpense
+  handleModifyExpense,
+  categoryName
 }) {
   return (
     <tr className={ecc.i}>
       <td>{expense.description}</td>
       <td>{expense.amount}</td>
-      <td>{expense.category}</td>
+      <td>{categoryName}</td>
       {isEditing && (
         <td>
           <div className={ecc.a}>
