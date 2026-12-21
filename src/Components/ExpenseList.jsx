@@ -37,7 +37,7 @@ function ExpenseList({
               const category = categories.find(
                 (category) => category.id === expense.categoryId
               );
-              const categoryName = category?.name;
+              const categoryName = category?.name ?? 'Uncategorized';
               return (
                 <ExpenseItem
                   key={expense.id}

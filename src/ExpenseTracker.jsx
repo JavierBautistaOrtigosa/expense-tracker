@@ -9,17 +9,21 @@ import { ecc } from './StyleClasses.js';
 
 function ExpenseTracker() {
   // ---
-  // #region - state
-  // ---expense
+  // STATE
+
   const [expense, setExpense] = useState({
     description: '',
     amount: '',
     categoryId: ''
   });
-
-  // --- categories
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [expenses, setExpenses] = useState(MOCK_EXPENSES);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [isEditing, setIsEditing] = useState(false);
+  const [editingExpense, setEditingExpense] = useState(null); // Saber que expense se esta editando actualmente
 
+  // ---
+  // HANDLE
   const handleAddCategory = (name) => {
     setCategories((prev) => [...prev, { id: crypto.randomUUID(), name: name }]);
   };
@@ -28,6 +32,16 @@ function ExpenseTracker() {
     setCategories((prev) =>
       prev.filter((category) => category.id !== idToDelete)
     );
+    setExpenses((prev) =>
+      prev.map((expense) =>
+        expense.categoryId === idToDelete
+          ? { ...expense, categoryId: '' }
+          : expense
+      )
+    );
+    if (selectedCategory === idToDelete) {
+      setSelectedCategory('All');
+    }
   };
 
   const handleRenameCategory = (idToRename, newName) => {
@@ -37,42 +51,6 @@ function ExpenseTracker() {
       )
     );
   };
-
-  // --- expenses
-  const [expenses, setExpenses] = useState(MOCK_EXPENSES);
-
-  // --- selectedCategory
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  // --- isEditing
-  const [isEditing, setIsEditing] = useState(false);
-
-  // --- editingExpense
-  const [editingExpense, setEditingExpense] = useState(null); // Saber que expense se esta editando actualmente
-
-  // #endregion
-
-  // ---
-  // #region - derived values
-
-  // --- filteredExpenses
-  const filteredExpenses =
-    selectedCategory === 'All'
-      ? expenses
-      : expenses.filter((expense) => expense.categoryId === selectedCategory);
-  // --- totalAmount
-  const totalAmount = filteredExpenses.reduce(
-    (sum, expense) => sum + Number(expense.amount),
-    0
-  );
-  // --- isEditingExpense
-  const isEditingExpense = editingExpense !== null;
-
-  //   #endregion
-
-  // #region - handlers
-
-  // --- handleSubmit (form) - EVOLUCION
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -102,20 +80,29 @@ function ExpenseTracker() {
     });
   }
 
-  // --- handleDeleteExpense (delete expensebutton)
-
   const handleDeleteExpense = (id) => {
     setExpenses((prev) => prev.filter((expense) => expense.id !== id));
   };
-
-  // --- handleModifyExpense (modify expense button)
 
   const handleModifyExpense = (expense) => {
     setExpense(expense);
     setEditingExpense(expense);
   };
 
-  //   #endregion
+  // ---
+  // DERIVED VALUES
+
+  const filteredExpenses =
+    selectedCategory === 'All'
+      ? expenses
+      : expenses.filter((expense) => expense.categoryId === selectedCategory);
+
+  const totalAmount = filteredExpenses.reduce(
+    (sum, expense) => sum + Number(expense.amount),
+    0
+  );
+
+  const isEditingExpense = editingExpense !== null;
 
   return (
     <div className={ecc.et}>

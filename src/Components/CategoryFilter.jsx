@@ -10,6 +10,7 @@ function CategoryFilter({ categories, selectedCategory, setSelectedCategory }) {
         onChange={(e) => setSelectedCategory(e.target.value)}
       >
         <option value='All'>All</option>
+        <option value=''>Uncategorised</option>
         {categories.map((category) => (
           <option key={category.id} value={category.id}>
             {category.name}
