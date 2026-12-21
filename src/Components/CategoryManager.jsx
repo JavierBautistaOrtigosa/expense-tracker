@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ecc } from '../StyleClasses.js';
 
-// CORREGIDO 1: faltaba esta función. Va FUERA del componente, arriba.
 // Returns the error message, or '' if the name is valid.
 // idToIgnore: when renaming, the category itself does not count as a duplicate.
 function getNameError(name, categories, idToIgnore) {
@@ -50,7 +49,7 @@ function CategoryManager({
     handleAddCategory(name);
     setText('');
     setError('');
-  }; // CORREGIDO 2: aquí se cierra handleSubmit. Antes no se cerraba y todo lo de abajo quedaba dentro.
+  };
 
   // category: the category from the <li> where Rename was clicked
   const startRename = (category) => {
@@ -66,7 +65,6 @@ function CategoryManager({
   };
 
   // e: filled by React when the row form is submitted (Save or Enter)
-  // CORREGIDO 3: faltaba el parámetro e
   const handleRenameSubmit = (e) => {
     e.preventDefault();
     const name = editName.trim();
@@ -77,7 +75,6 @@ function CategoryManager({
       return; // CORREGIDO 4: el return va DENTRO del if (guard clause)
     }
 
-    // CORREGIDO 5: estas dos líneas estaban fuera de la función
     handleRenameCategory(editingCategoryId, name);
     cancelRename(); // exit edit mode and clean up
   };
@@ -156,6 +153,6 @@ function CategoryManager({
       </ul>
     </section>
   );
-} // CORREGIDO 6: sobraba un "};" aquí (era el cierre de handleSubmit, que estaba mal colocado)
+}
 
 export { CategoryManager };
