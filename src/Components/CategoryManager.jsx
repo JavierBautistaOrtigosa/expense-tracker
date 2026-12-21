@@ -72,7 +72,7 @@ function CategoryManager({
     const nameError = getNameError(name, categories, editingCategoryId);
     if (nameError) {
       setRenameError(nameError);
-      return; // CORREGIDO 4: el return va DENTRO del if (guard clause)
+      return;
     }
 
     handleRenameCategory(editingCategoryId, name);
