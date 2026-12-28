@@ -272,20 +272,25 @@ table.expense-card__list th {
 }
 
 table.expense-card__list[data-editing='true'] th:nth-child(1) {
-  width: 32%;
-}
-
-table.expense-card__list[data-editing='true'] th:nth-child(2) {
   width: 16%;
   white-space: nowrap;
 }
 
+table.expense-card__list[data-editing='true'] th:nth-child(2) {
+  width: 28%;
+}
+
 table.expense-card__list[data-editing='true'] th:nth-child(3) {
-  width: 24%;
+  width: 14%;
+  white-space: nowrap;
 }
 
 table.expense-card__list[data-editing='true'] th:nth-child(4) {
-  width: 28%;
+  width: 20%;
+}
+
+table.expense-card__list[data-editing='true'] th:nth-child(5) {
+  width: 22%;
 }
 
 .expense-card__item {

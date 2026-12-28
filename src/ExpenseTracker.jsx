@@ -15,7 +15,8 @@ function ExpenseTracker() {
   const [expense, setExpense] = useState({
     description: '',
     amount: '',
-    categoryId: ''
+    categoryId: '',
+    date: ''
   });
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
 
@@ -88,7 +89,8 @@ function ExpenseTracker() {
     setExpense({
       description: '',
       amount: '',
-      categoryId: ''
+      categoryId: '',
+      date: ''
     });
   }
 

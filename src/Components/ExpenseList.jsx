@@ -26,6 +26,7 @@ function ExpenseList({
         <table className={ecc.l} data-editing={isEditing}>
           <thead>
             <tr>
+              <th>Date</th>
               <th>Description</th>
               <th>Amount</th>
               <th>Category</th>
