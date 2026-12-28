@@ -3,6 +3,8 @@ import { ecc } from '../StyleClasses.js';
 
 // ---
 // VALIDATION
+// returns an error message, or '' if the name is valid
+// idToIgnore: when renaming, the category itself is not a duplicate
 function getNameError(name, categories, idToIgnore) {
   if (name === '') {
     return 'Enter a category name.';
