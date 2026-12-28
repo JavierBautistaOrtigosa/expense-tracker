@@ -111,6 +111,14 @@ function ExpenseTracker() {
       ? expenses
       : expenses.filter((expense) => expense.categoryId === selectedCategory);
 
+  console.log('FILTERES EXPENSES: ', filteredExpenses);
+
+  const sortedExpenses = [...filteredExpenses].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
+
+  console.log('SORTED EXPENSES: ', sortedExpenses);
+
   const totalAmount = filteredExpenses.reduce(
     (sum, expense) => sum + Number(expense.amount),
     0
@@ -136,7 +144,7 @@ function ExpenseTracker() {
       />
       <ExpenseList
         categories={categories}
-        expenses={filteredExpenses}
+        expenses={sortedExpenses}
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         isEditing={isEditing}
