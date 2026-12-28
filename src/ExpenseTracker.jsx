@@ -11,19 +11,28 @@ function ExpenseTracker() {
   // ---
   // STATE
 
+  // form fields for the expense being added or edited
   const [expense, setExpense] = useState({
     description: '',
     amount: '',
-    categoryId: ''
+    categoryId: '',
+    date: ''
   });
-  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
+
+  // expense being edited, or null when adding
+  const [editingExpense, setEditingExpense] = useState(null);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+
+  // 'All' = no filter, '' = Uncategorised, otherwise a category id
   const [selectedCategory, setSelectedCategory] = useState('All');
+
+  // table edit mode: shows Modify/Delete buttons
   const [isEditing, setIsEditing] = useState(false);
-  const [editingExpense, setEditingExpense] = useState(null); // Saber que expense se esta editando actualmente
 
   // ---
-  // HANDLE
+  // HANDLERS - CATEGORIES
+  // deleting a category moves its expenses to Uncategorised
   const handleAddCategory = (name) => {
     setCategories((prev) => [...prev, { id: crypto.randomUUID(), name: name }]);
   };
@@ -52,6 +61,10 @@ function ExpenseTracker() {
     );
   };
 
+  // ---
+  // HANDLERS - EXPENSES
+  // handleSubmit adds or updates, depending on editingExpense
+
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -76,7 +89,8 @@ function ExpenseTracker() {
     setExpense({
       description: '',
       amount: '',
-      categoryId: ''
+      categoryId: '',
+      date: ''
     });
   }
 
@@ -90,12 +104,16 @@ function ExpenseTracker() {
   };
 
   // ---
-  // DERIVED VALUES
+  // DERIVED VALUES (calculated on every render, not stored in state)
 
   const filteredExpenses =
     selectedCategory === 'All'
       ? expenses
       : expenses.filter((expense) => expense.categoryId === selectedCategory);
+
+  const sortedExpenses = [...filteredExpenses].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
 
   const totalAmount = filteredExpenses.reduce(
     (sum, expense) => sum + Number(expense.amount),
@@ -122,7 +140,7 @@ function ExpenseTracker() {
       />
       <ExpenseList
         categories={categories}
-        expenses={filteredExpenses}
+        expenses={sortedExpenses}
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         isEditing={isEditing}

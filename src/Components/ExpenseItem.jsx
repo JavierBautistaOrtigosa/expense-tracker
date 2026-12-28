@@ -9,6 +9,7 @@ function ExpenseItem({
 }) {
   return (
     <tr className={ecc.i}>
+      <td>{expense.date}</td>
       <td>{expense.description}</td>
       <td>{expense.amount}</td>
       <td>{categoryName}</td>

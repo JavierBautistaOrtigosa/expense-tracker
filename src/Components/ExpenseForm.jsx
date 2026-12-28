@@ -12,6 +12,15 @@ function ExpenseForm({
       <h3 className={ecc.t}>
         {isEditingExpense ? 'Edit expense' : 'Add expense'}
       </h3>
+      <label htmlFor='expense-date'>Date</label>
+      <input
+        id='expense-date'
+        type='date'
+        value={expense.date}
+        onChange={(e) =>
+          setExpense((prev) => ({ ...prev, date: e.target.value }))
+        }
+      />
       <label htmlFor='expense-description'>Description</label>
       <input
         id='expense-description'
