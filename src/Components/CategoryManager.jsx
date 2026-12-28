@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ecc } from '../StyleClasses.js';
 
-// Returns the error message, or '' if the name is valid.
-// idToIgnore: when renaming, the category itself does not count as a duplicate.
+// ---
+// VALIDATION
 function getNameError(name, categories, idToIgnore) {
   if (name === '') {
     return 'Enter a category name.';
@@ -27,15 +27,19 @@ function CategoryManager({
   handleRenameCategory,
   categories
 }) {
-  // Add category
+  // ---
+  // STATE - ADD CATEGORY
   const [text, setText] = useState('');
   const [error, setError] = useState('');
-  // Rename category
-  const [editingCategoryId, setEditingCategoryId] = useState(null); // null because is not in edit mode
+
+  // ---
+  // STATE - RENAME CATEGORY
+  const [editingCategoryId, setEditingCategoryId] = useState(null);
   const [editName, setEditName] = useState('');
   const [renameError, setRenameError] = useState('');
 
-  // e: filled by React when the add form is submitted
+  // ---
+  // HANDLER - ADD CATEGORY
   const handleSubmit = (e) => {
     e.preventDefault();
     const name = text.trim();
@@ -51,7 +55,8 @@ function CategoryManager({
     setError('');
   };
 
-  // category: the category from the <li> where Rename was clicked
+  // ---
+  // HELPERS - RENAME MODE
   const startRename = (category) => {
     setEditingCategoryId(category.id);
     setEditName(category.name);
@@ -64,7 +69,8 @@ function CategoryManager({
     setRenameError('');
   };
 
-  // e: filled by React when the row form is submitted (Save or Enter)
+  // ---
+  // HANDLER - RENAME CATEGORY
   const handleRenameSubmit = (e) => {
     e.preventDefault();
     const name = editName.trim();
@@ -76,7 +82,7 @@ function CategoryManager({
     }
 
     handleRenameCategory(editingCategoryId, name);
-    cancelRename(); // exit edit mode and clean up
+    cancelRename(); // EXIT EDIT MODE AND CLEAN UP
   };
 
   return (
