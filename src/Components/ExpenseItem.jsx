@@ -11,7 +11,7 @@ function ExpenseItem({
     <tr className={ecc.i}>
       <td>{expense.date}</td>
       <td>{expense.description}</td>
-      <td>{expense.amount}</td>
+      <td>{expense.amountCents}</td>
       <td>{categoryName}</td>
       {isEditing && (
         <td>
