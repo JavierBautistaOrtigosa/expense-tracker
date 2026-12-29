@@ -130,7 +130,7 @@ function ExpenseTracker() {
   );
 
   const totalAmount = filteredExpenses.reduce(
-    (sum, expense) => sum + Number(expense.amountCents),
+    (sum, expense) => sum + expense.amountCents,
     0
   );
 
