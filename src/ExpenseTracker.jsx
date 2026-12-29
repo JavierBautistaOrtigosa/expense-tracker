@@ -5,6 +5,7 @@ import { ExpenseList } from './Components/ExpenseList.jsx';
 import { ExpenseSummary } from './Components/ExpenseSummary.jsx';
 import { MOCK_EXPENSES } from './data/mockExpenses.js';
 import { DEFAULT_CATEGORIES } from './data/defaultCategories.js';
+import { toCents } from './utils/money.js';
 import { ecc } from './StyleClasses.js';
 
 function ExpenseTracker() {
@@ -68,10 +69,19 @@ function ExpenseTracker() {
   function handleSubmit(e) {
     e.preventDefault();
 
+    const expenseToSave = {
+      description: expense.description,
+      amountCents: toCents(expense.amount),
+      categoryId: expense.categoryId,
+      date: expense.date
+    };
+
     if (editingExpense) {
       setExpenses((prev) =>
         prev.map((currentExpense) =>
-          currentExpense.id === editingExpense.id ? expense : currentExpense
+          currentExpense.id === editingExpense.id
+            ? { ...expenseToSave, id: currentExpense.id }
+            : currentExpense
         )
       );
 
@@ -80,7 +90,7 @@ function ExpenseTracker() {
       setExpenses((prev) => [
         ...prev,
         {
-          ...expense,
+          ...expenseToSave,
           id: Date.now()
         }
       ]);
@@ -99,7 +109,11 @@ function ExpenseTracker() {
   };
 
   const handleModifyExpense = (expense) => {
-    setExpense(expense);
+    const expenseToModify = {
+      ...expense,
+      amount: (expense.amountCents / 100).toFixed(2)
+    };
+    setExpense(expenseToModify);
     setEditingExpense(expense);
   };
 
@@ -116,7 +130,7 @@ function ExpenseTracker() {
   );
 
   const totalAmount = filteredExpenses.reduce(
-    (sum, expense) => sum + Number(expense.amount),
+    (sum, expense) => sum + expense.amountCents,
     0
   );
 

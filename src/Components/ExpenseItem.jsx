@@ -1,4 +1,5 @@
 import { ecc } from '../StyleClasses.js';
+import { formatCurrency } from '../utils/money.js';
 
 function ExpenseItem({
   expense,
@@ -11,7 +12,7 @@ function ExpenseItem({
     <tr className={ecc.i}>
       <td>{expense.date}</td>
       <td>{expense.description}</td>
-      <td>{expense.amount}</td>
+      <td>{formatCurrency(expense.amountCents)}</td>
       <td>{categoryName}</td>
       {isEditing && (
         <td>
