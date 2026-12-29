@@ -5,7 +5,8 @@ function ExpenseForm({
   expense,
   setExpense,
   handleSubmit,
-  isEditingExpense
+  isEditingExpense,
+  errors
 }) {
   return (
     <form className={ecc.c} onSubmit={handleSubmit}>
@@ -21,6 +22,7 @@ function ExpenseForm({
           setExpense((prev) => ({ ...prev, date: e.target.value }))
         }
       />
+
       <label htmlFor='expense-description'>Description</label>
       <input
         id='expense-description'
@@ -29,7 +31,18 @@ function ExpenseForm({
         onChange={(e) =>
           setExpense((prev) => ({ ...prev, description: e.target.value }))
         }
+
+        aria-invalid={errors.descriptionError !== undefined}
+        aria-describedby={
+          errors.descriptionError ? 'expense-description-error' : undefined
+        }
       />
+      {errors.descriptionError && (
+        <p role='alert' id='expense-description-error'>
+          {errors.descriptionError}
+        </p>
+      )}
+
       <label htmlFor='expense-amount'>Amount</label>
       <input
         id='expense-amount'

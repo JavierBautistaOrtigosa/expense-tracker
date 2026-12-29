@@ -6,6 +6,7 @@ import { ExpenseSummary } from './Components/ExpenseSummary.jsx';
 import { MOCK_EXPENSES } from './data/mockExpenses.js';
 import { DEFAULT_CATEGORIES } from './data/defaultCategories.js';
 import { toCents } from './utils/money.js';
+import { getExpenseErrors } from './utils/validation.js';
 import { ecc } from './StyleClasses.js';
 
 function ExpenseTracker() {
@@ -24,6 +25,9 @@ function ExpenseTracker() {
   // expense being edited, or null when adding
   const [editingExpense, setEditingExpense] = useState(null);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+
+  // one message per wrong field in the form
+  const [errors, setErrors] = useState({});
 
   // 'All' = no filter, '' = Uncategorised, otherwise a category id
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -68,6 +72,14 @@ function ExpenseTracker() {
 
   function handleSubmit(e) {
     e.preventDefault();
+
+    const newErrors = getExpenseErrors(expense);
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
 
     const expenseToSave = {
       description: expense.description,
@@ -151,6 +163,7 @@ function ExpenseTracker() {
         expense={expense}
         setExpense={setExpense}
         handleSubmit={handleSubmit}
+        errors={errors}
       />
       <ExpenseList
         categories={categories}
