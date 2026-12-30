@@ -7,7 +7,6 @@ function ExpenseToolbar({
   selectedCategory,
   setSelectedCategory,
   isEditing,
-  setIsEditing,
   handleToggleEditMode
 }) {
   return (
@@ -19,7 +18,6 @@ function ExpenseToolbar({
       />
       <EditModeButton
         isEditing={isEditing}
-        setIsEditing={setIsEditing}
         handleToggleEditMode={handleToggleEditMode}
       />
     </div>

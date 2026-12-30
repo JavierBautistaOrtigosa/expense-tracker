@@ -8,7 +8,6 @@ function ExpenseList({
   selectedCategory,
   setSelectedCategory,
   isEditing,
-  setIsEditing,
   handleDeleteExpense,
   handleModifyExpense,
   handleToggleEditMode
@@ -20,7 +19,6 @@ function ExpenseList({
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         isEditing={isEditing}
-        setIsEditing={setIsEditing}
         handleToggleEditMode={handleToggleEditMode}
       />
 

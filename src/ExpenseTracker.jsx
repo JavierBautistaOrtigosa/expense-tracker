@@ -196,7 +196,6 @@ function ExpenseTracker() {
         selectedCategory={selectedCategory}
         setSelectedCategory={setSelectedCategory}
         isEditing={isEditing}
-        setIsEditing={setIsEditing}
         handleDeleteExpense={handleDeleteExpense}
         handleModifyExpense={handleModifyExpense}
         handleToggleEditMode={handleToggleEditMode}
