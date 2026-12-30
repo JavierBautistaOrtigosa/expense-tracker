@@ -8,6 +8,7 @@ import { DEFAULT_CATEGORIES } from './data/defaultCategories.js';
 import { toCents } from './utils/money.js';
 import { getExpenseErrors } from './utils/validation.js';
 import { ecc } from './StyleClasses.js';
+
 function ExpenseTracker() {
   // ---
   // STATE
