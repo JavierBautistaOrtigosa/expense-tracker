@@ -6,7 +6,8 @@ function ExpenseForm({
   setExpense,
   handleSubmit,
   isEditingExpense,
-  errors
+  errors,
+  handleCancelEdit
 }) {
   return (
     <form className={ecc.c} onSubmit={handleSubmit} noValidate>
@@ -100,6 +101,11 @@ function ExpenseForm({
       <button className={ecc.b} type='submit'>
         Save
       </button>
+      {isEditingExpense && (
+        <button type='button' className={ecc.b} onClick={handleCancelEdit}>
+          Cancel
+        </button>
+      )}
     </form>
   );
 }

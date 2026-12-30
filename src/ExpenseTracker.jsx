@@ -8,7 +8,6 @@ import { DEFAULT_CATEGORIES } from './data/defaultCategories.js';
 import { toCents } from './utils/money.js';
 import { getExpenseErrors } from './utils/validation.js';
 import { ecc } from './StyleClasses.js';
-
 function ExpenseTracker() {
   // ---
   // STATE
@@ -118,6 +117,10 @@ function ExpenseTracker() {
 
   const handleDeleteExpense = (id) => {
     setExpenses((prev) => prev.filter((expense) => expense.id !== id));
+
+    if (editingExpense?.id === id) {
+      handleCancelEdit();
+    }
   };
 
   const handleModifyExpense = (expense) => {
@@ -127,6 +130,27 @@ function ExpenseTracker() {
     };
     setExpense(expenseToModify);
     setEditingExpense(expense);
+    setErrors({});
+  };
+
+  // ---
+  // HANDLERS - EDIT MODE
+  const handleCancelEdit = () => {
+    setExpense({
+      description: '',
+      amount: '',
+      categoryId: '',
+      date: ''
+    });
+    setEditingExpense(null);
+    setErrors({});
+  };
+
+  const handleToggleEditMode = () => {
+    setIsEditing((prev) => !prev);
+    if (editingExpense) {
+      handleCancelEdit();
+    }
   };
 
   // ---
@@ -164,6 +188,7 @@ function ExpenseTracker() {
         setExpense={setExpense}
         handleSubmit={handleSubmit}
         errors={errors}
+        handleCancelEdit={handleCancelEdit}
       />
       <ExpenseList
         categories={categories}
@@ -174,6 +199,7 @@ function ExpenseTracker() {
         setIsEditing={setIsEditing}
         handleDeleteExpense={handleDeleteExpense}
         handleModifyExpense={handleModifyExpense}
+        handleToggleEditMode={handleToggleEditMode}
       />
       <ExpenseSummary totalAmount={totalAmount} />
     </div>

@@ -10,7 +10,8 @@ function ExpenseList({
   isEditing,
   setIsEditing,
   handleDeleteExpense,
-  handleModifyExpense
+  handleModifyExpense,
+  handleToggleEditMode
 }) {
   return (
     <section className={ecc.c}>
@@ -20,6 +21,7 @@ function ExpenseList({
         setSelectedCategory={setSelectedCategory}
         isEditing={isEditing}
         setIsEditing={setIsEditing}
+        handleToggleEditMode={handleToggleEditMode}
       />
 
       <div className={ecc.tc}>
