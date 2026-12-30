@@ -5,10 +5,12 @@ function ExpenseForm({
   expense,
   setExpense,
   handleSubmit,
-  isEditingExpense
+  isEditingExpense,
+  errors,
+  handleCancelEdit
 }) {
   return (
-    <form className={ecc.c} onSubmit={handleSubmit}>
+    <form className={ecc.c} onSubmit={handleSubmit} noValidate>
       <h3 className={ecc.t}>
         {isEditingExpense ? 'Edit expense' : 'Add expense'}
       </h3>
@@ -20,7 +22,15 @@ function ExpenseForm({
         onChange={(e) =>
           setExpense((prev) => ({ ...prev, date: e.target.value }))
         }
+        aria-invalid={errors.dateError !== undefined}
+        aria-describedby={errors.dateError ? 'expense-date-error' : undefined}
       />
+      {errors.dateError && (
+        <p role='alert' id='expense-date-error'>
+          {errors.dateError}
+        </p>
+      )}
+
       <label htmlFor='expense-description'>Description</label>
       <input
         id='expense-description'
@@ -29,7 +39,18 @@ function ExpenseForm({
         onChange={(e) =>
           setExpense((prev) => ({ ...prev, description: e.target.value }))
         }
+
+        aria-invalid={errors.descriptionError !== undefined}
+        aria-describedby={
+          errors.descriptionError ? 'expense-description-error' : undefined
+        }
       />
+      {errors.descriptionError && (
+        <p role='alert' id='expense-description-error'>
+          {errors.descriptionError}
+        </p>
+      )}
+
       <label htmlFor='expense-amount'>Amount</label>
       <input
         id='expense-amount'
@@ -41,7 +62,17 @@ function ExpenseForm({
         onChange={(e) =>
           setExpense((prev) => ({ ...prev, amount: e.target.value }))
         }
+        aria-invalid={errors.amountError !== undefined}
+        aria-describedby={
+          errors.amountError ? 'expense-amount-error' : undefined
+        }
       />
+      {errors.amountError && (
+        <p role='alert' id='expense-amount-error'>
+          {errors.amountError}
+        </p>
+      )}
+
       <label htmlFor='expense-category'>Category</label>
       <select
         id='expense-category'
@@ -49,6 +80,10 @@ function ExpenseForm({
         onChange={(e) => {
           setExpense((prev) => ({ ...prev, categoryId: e.target.value }));
         }}
+        aria-invalid={errors.categoryIdError !== undefined}
+        aria-describedby={
+          errors.categoryIdError ? 'expense-categoryId-error' : undefined
+        }
       >
         <option value=''>Select category</option>
         {categories.map((category) => (
@@ -57,9 +92,20 @@ function ExpenseForm({
           </option>
         ))}
       </select>
+      {errors.categoryIdError && (
+        <p role='alert' id='expense-categoryId-error'>
+          {errors.categoryIdError}
+        </p>
+      )}
+
       <button className={ecc.b} type='submit'>
         Save
       </button>
+      {isEditingExpense && (
+        <button type='button' className={ecc.b} onClick={handleCancelEdit}>
+          Cancel
+        </button>
+      )}
     </form>
   );
 }

@@ -1,8 +1,7 @@
-// import { ecc } from '../StyleClasses.js';
-function EditModeButton({ isEditing, setIsEditing }) {
+function EditModeButton({ isEditing, handleToggleEditMode }) {
   return (
     <>
-      <button onClick={() => setIsEditing((prev) => !prev)}>
+      <button onClick={handleToggleEditMode}>
         {isEditing ? 'Exit Edit Mode' : 'Edit Mode'}
       </button>
     </>
